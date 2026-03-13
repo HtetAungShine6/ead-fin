@@ -4,22 +4,29 @@ const cors = require('cors');
 const path = require('path');
 const TodoModel = require('./models/Todo');
 
+require('dotenv').config();
+
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "static/build")));
 
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/TODO';
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
-console.log('Connecting to MongoDB...',MONGODB_URI  );
-mongoose.connect(MONGODB_URI,
-    console.log('MongoDB connected')
-)
-
-app.listen(PORT,
-    console.log('Server listening on port: 5000')
-)
+console.log('Connecting to MongoDB...', MONGODB_URI);
+mongoose
+  .connect(MONGODB_URI)
+  .then(() => {
+    console.log('MongoDB connected');
+    app.listen(PORT, () => {
+      console.log(`Server listening on port: ${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error('MongoDB connection failed:', err.message);
+    process.exit(1);
+  });
 
 app.post('/add', (req, res) => {
   const { task } = req.body;

@@ -1,0 +1,24 @@
+# Dependency folders
+**/node_modules
+
+# Build artifacts and logs
+**/build
+**/dist
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# VCS and editor files
+.git
+.gitignore
+.DS_Store
+.vscode
+
+# Documentation and CI metadata not needed in image
+README.md
+LICENSE
+Jenkinsfile
